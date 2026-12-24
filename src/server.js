@@ -5,7 +5,7 @@ import db from "./db.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
-const PORT = process.env.PORT || 3000;
+
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "..", "public")));
@@ -26,6 +26,4 @@ app.post("/api/answer", (req, res) => {
   res.json({ correct: q.correct === choice });
 });
 
-app.listen(PORT, () => {
-  console.log(`Servern körs på http://localhost:${PORT}`);
-});
+export default app;
